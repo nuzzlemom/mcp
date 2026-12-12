@@ -3,7 +3,7 @@
   "name": "io.github.zekby/nuzzle-mcp",
   "title": "Nuzzle Baby Tracker MCP",
   "description": "OAuth 2.1 remote MCP for Nuzzle Baby Tracker: read and log feeds, sleep, diapers, and milestones.",
-  "version": "1.0.4",
+  "version": "1.0.5",
   "websiteUrl": "https://nuzzle.mom/en/mcp",
   "repository": {
     "url": "https://github.com/zekby/nuzzle-mcp",
