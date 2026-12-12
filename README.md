@@ -6,7 +6,7 @@ Official remote Model Context Protocol (MCP) server documentation, manifest, and
 - Apple App Store (ID `6788628231`): https://apps.apple.com/app/id6788628231
 - Google Play (`com.zekby.nuzzle`): https://play.google.com/store/apps/details?id=com.zekby.nuzzle
 - Wikidata entity: https://www.wikidata.org/wiki/Q142071383
-- Remote MCP endpoint: `https://mcp.nuzzle.mom/mcp` (Streamable HTTP + OAuth 2.1 Dynamic Client Registration)
+- Remote MCP endpoint: `https://mcp.nuzzle.mom/mcp` (Streamable HTTP with OAuth 2.1)
 
 > Note: Public directory listings for ChatGPT, Claude, and Gemini are currently awaiting directory review. This repository documents the live OAuth-protected MCP endpoint specification and provides a local-only open-source CSV/ZIP inspection CLI for parents migrating exports from other baby trackers.
 
@@ -14,9 +14,11 @@ Official remote Model Context Protocol (MCP) server documentation, manifest, and
 
 | Property | Value |
 | --- | --- |
-| Endpoint | `https://mcp.nuzzle.mom/mcp` |
+| Remote MCP Endpoint | `https://mcp.nuzzle.mom/mcp` |
 | Transport | Streamable HTTP |
-| Auth | OAuth 2.1 with Dynamic Client Registration (`/.well-known/oauth-protected-resource`) |
+| Protected Resource Metadata (RFC 9728) | `https://mcp.nuzzle.mom/.well-known/oauth-protected-resource/mcp` |
+| Authorization Server Metadata (RFC 8414) | `https://api.nuzzle.mom/.well-known/oauth-authorization-server/api/auth` |
+| Dynamic Client Registration (RFC 7591) | `https://api.nuzzle.mom/api/auth/oauth2/register` (Client ID Metadata Documents also supported) |
 | Cloud Sync Requirement | Only children with Cloud Sync enabled in Nuzzle are accessible; local-only babies stay exclusively on-device |
 
 Example client manifest ([`mcp.json`](./mcp.json)):
