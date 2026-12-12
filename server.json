@@ -2,17 +2,51 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.zekby/nuzzle-mcp",
   "title": "Nuzzle Baby Tracker MCP",
-  "description": "Remote MCP server and local CSV/ZIP export inspector for Nuzzle Baby Tracker on iPhone and Android.",
-  "version": "1.0.3",
-  "websiteUrl": "https://nuzzle.mom/en/claude",
+  "description": "OAuth 2.1 remote MCP for Nuzzle Baby Tracker: read and log feeds, sleep, diapers, and milestones.",
+  "version": "1.0.4",
+  "websiteUrl": "https://nuzzle.mom/en/mcp",
   "repository": {
     "url": "https://github.com/zekby/nuzzle-mcp",
-    "source": "github"
+    "source": "github",
+    "id": "1494100270"
   },
+  "icons": [
+    {
+      "src": "https://nuzzle.mom/favicon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "192x192"
+      ]
+    },
+    {
+      "src": "https://nuzzle.mom/img/landing/icon-512.webp",
+      "mimeType": "image/webp",
+      "sizes": [
+        "512x512"
+      ]
+    }
+  ],
   "remotes": [
     {
       "type": "streamable-http",
       "url": "https://mcp.nuzzle.mom/mcp"
     }
-  ]
+  ],
+  "_meta": {
+    "io.modelcontextprotocol.registry/publisher-provided": {
+      "mom.nuzzle": {
+        "auth": "oauth2.1-pkce-dcr",
+        "protectedResourceMetadata": "https://mcp.nuzzle.mom/.well-known/oauth-protected-resource/mcp",
+        "authorizationServerMetadata": "https://api.nuzzle.mom/.well-known/oauth-authorization-server/api/auth",
+        "manageAccessUrl": "https://mcp.nuzzle.mom/connect/account",
+        "platforms": [
+          "iOS",
+          "Android",
+          "watchOS"
+        ],
+        "toolCount": 15,
+        "privacyModel": "list_babies never shares exact birth dates; standard MCP switches for name, calculated age, and sex; ChatGPT omits age and sex with animal aliases; excludes temperature, medicine, allergy, pregnancy, doctor PDFs, emergency cards, and photos"
+      }
+    }
+  }
 }

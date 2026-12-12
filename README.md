@@ -2,6 +2,7 @@
 
 Official remote Model Context Protocol (MCP) server documentation, manifest, and local baby-tracker export inspector for **Nuzzle** by **Zekby LLC** (iPhone, Android, and Apple Watch).
 
+- MCP documentation: https://nuzzle.mom/en/mcp
 - Website: https://nuzzle.mom
 - Apple App Store (ID `6788628231`): https://apps.apple.com/app/id6788628231
 - Google Play (`com.zekby.nuzzle`): https://play.google.com/store/apps/details?id=com.zekby.nuzzle
@@ -42,18 +43,122 @@ Example client manifest ([`mcp.json`](./mcp.json)):
 }
 ```
 
+## Connect Nuzzle to Your AI Client
+
+Remote MCP Endpoint: `https://mcp.nuzzle.mom/mcp` (Streamable HTTP, OAuth 2.1 with PKCE and Dynamic Client Registration).
+
+Only children with **Cloud Sync** enabled in Nuzzle are available via MCP. During OAuth sign-in you choose read-only or read-and-log permissions, allowed routine categories, and profile privacy settings (`list_babies` never shares exact birth dates). You can revoke access anytime at:
+
+https://mcp.nuzzle.mom/connect/account
+
+### Claude Desktop and claude.ai
+
+Claude Desktop and claude.ai connect natively to remote OAuth 2.1 MCP servers without `mcp-remote` or manual config files:
+
+1. Open **Customize -> Connectors** (or **Settings -> Connectors**).
+2. Click **+ Add** and choose **Add custom connector**.
+3. Name it `Nuzzle` and paste the remote server URL:
+   `https://mcp.nuzzle.mom/mcp`
+4. Click **Add**, then **Connect**, and sign in with your Nuzzle account to choose which Cloud Synced child profiles and categories to share.
+
+For **Claude Code** CLI users:
+
+```bash
+claude mcp add --transport http nuzzle https://mcp.nuzzle.mom/mcp
+```
+
+### Claude Mobile (iOS and Android)
+
+Claude mobile apps automatically sync custom connectors added to your Claude account (local stdio servers are not supported on mobile):
+
+1. Add Nuzzle once as a custom connector on `claude.ai` or Claude Desktop using the steps above (`https://mcp.nuzzle.mom/mcp`) and finish OAuth sign-in.
+2. Open the Claude iOS or Android app signed into the same account, enable **Nuzzle** in your chat tools, and ask about feeds, sleep, diapers, or log a new entry on the go.
+
+### ChatGPT (Web, Desktop, and Mobile)
+
+1. Open ChatGPT on the web at https://chatgpt.com/plugins (or **Settings -> Apps & Connectors** with Developer Mode enabled if your workspace uses that layout).
+2. Click **+** and choose **Add custom MCP server**.
+3. Enter `Nuzzle` as the name, set the remote URL to `https://mcp.nuzzle.mom/mcp`, select **Streamable HTTP** with **OAuth** authentication, and click **Create** to install it as a plugin.
+4. Complete the Nuzzle OAuth sign-in prompt to grant scoped access. Once installed on your account, it is available in your chats.
+
+For **Codex** CLI users (`~/.codex/config.toml`):
+
+```toml
+[mcp_servers.nuzzle]
+url = "https://mcp.nuzzle.mom/mcp"
+```
+
+### Cursor (Grok Build)
+
+Add Nuzzle to `.cursor/mcp.json` (project) or `~/.cursor/mcp.json` (global). Grok Build (formerly Cursor) continues reading `.cursor/mcp.json`:
+
+```json
+{
+  "mcpServers": {
+    "nuzzle": {
+      "url": "https://mcp.nuzzle.mom/mcp"
+    }
+  }
+}
+```
+
+Restart or refresh MCP servers in settings, then approve the browser OAuth 2.1 sign-in prompt on first connection.
+
+### VS Code (GitHub Copilot)
+
+Add Nuzzle to `.vscode/mcp.json` (workspace) or your VS Code user `mcp.json`. Note that VS Code uses the top-level key `servers` (not `mcpServers`) and `"type": "http"`:
+
+```json
+{
+  "servers": {
+    "nuzzle": {
+      "type": "http",
+      "url": "https://mcp.nuzzle.mom/mcp"
+    }
+  }
+}
+```
+
+Click **Start** above the server entry in `mcp.json` and complete the OAuth 2.1 browser flow when prompted.
+
+### Windsurf (Devin Desktop)
+
+Open the Cascade panel, click the `...` menu, and select **Open MCP config file** (typically `~/.codeium/windsurf/mcp_config.json` or `~/.config/devin/mcp_config.json`). Note that Windsurf uses `serverUrl` for remote Streamable HTTP endpoints:
+
+```json
+{
+  "mcpServers": {
+    "nuzzle": {
+      "serverUrl": "https://mcp.nuzzle.mom/mcp"
+    }
+  }
+}
+```
+
+Save the file, refresh MCP servers in Cascade, and finish the Nuzzle OAuth 2.1 sign-in flow.
+
+## Glama Directory and Live Inspection
+
+[![Nuzzle Baby Tracker MCP connector](https://glama.ai/mcp/connectors/io.github.zekby/nuzzle-mcp/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.zekby/nuzzle-mcp)
+
+You can inspect Nuzzle's live connector listing and tool schemas on Glama:
+
+https://glama.ai/mcp/connectors/io.github.zekby/nuzzle-mcp
+
 ## Privacy-by-Design Architecture
 
-1. **Animal aliases by default**: `list_babies` identifies each shared child by a parent-selected animal alias (for example `🐻 Bear`) while keeping the child's name, birth date, and sex hidden unless explicitly enabled by the parent.
+1. **No exact birth dates via `list_babies`**: `list_babies` never shares exact birth dates. On standard MCP clients, separate switches control your child's name, calculated age (in days or months), and sex; with name off, children appear as Baby 1 and Baby 2. On ChatGPT, age and sex are omitted entirely and each child gets a parent-chosen animal alias (for example `🐻 Bear`).
 2. **Excluded sensitive categories**: Dedicated temperature/fever readings, medicine logs, allergic reaction entries, pregnancy trackers (kicks, contractions, blood glucose), doctor summary PDFs, Emergency Info cards, and photos never leave Nuzzle to external MCP clients.
 3. **Per-category & read/write controls**: Parents choose whether an assistant is read-only or read-and-log, choose which routine categories (feeding, pumping, sleep, diapers, potty, growth, teeth, solids, activities, milestones, reminders, family) are exposed, and can revoke any grant anytime inside Nuzzle or at `https://mcp.nuzzle.mom/connect/account`.
 4. **Routine notes notice**: Free-text notes attached to permitted routine logs travel with those logs, so keep private medical details out of routine notes.
 
-## Available MCP Tools
+## Available MCP Tools (15 Tools per Connection)
+
+Each connection exposes **15 tools** (**8 read + 7 write**): standard MCP clients receive `update_baby` as the 7th write tool, while ChatGPT receives `update_units` instead.
 
 | Tool | Kind | Purpose |
 | --- | --- | --- |
-| `list_babies` | Read | List Cloud Synced children using parent-chosen animal aliases and units |
+| `list_babies` | Read | List Cloud Synced children, time zone, units, allowed records, write access, and any running sleep timer (never returns exact birth dates) |
 | `list_records` | Read | Retrieve filtered feeding, pumping, sleep, diaper, potty, growth, teeth, solids, or activity entries |
 | `get_day_summary` | Read | Compute exact app-matched daily totals and counts |
 | `list_milestones` | Read | Read CDC/AAP milestone checklists near the child's age |
@@ -61,13 +166,14 @@ Example client manifest ([`mcp.json`](./mcp.json)):
 | `get_insights` | Read | Read calendar week or month summaries for feeds, sleep, and diapers (Premium) |
 | `list_reminders` | Read | View active weekly care reminders |
 | `list_family` | Read | View family members and caregiver roles (up to 5 members including the owner) |
-| `log_records` | Write | Record feeding, diaper, sleep, growth, activity, milestone, or solid entries |
+| `log_records` | Write | Record 1 to 8 feeding, diaper, sleep, growth, activity, milestone, or solid entries |
 | `update_record` | Write | Edit an existing entry by ID |
 | `delete_record` | Write | Remove an entry by ID |
 | `timer` | Write | Start, pause, resume, or stop a running sleep timer |
 | `update_reminder` | Write | Create, update, pause, or delete a reminder |
 | `update_family` | Write | Manage caregiver invites and permissions |
-| `update_baby` / `update_units` | Write | Update shared baby metadata or caregiver display units |
+| `update_baby` | Write (standard MCP only) | Update shared baby name, birth date, or sex (owner only), or display units |
+| `update_units` | Write (ChatGPT only) | Switch display units for all babies (mL or oz, kg or lb, cm or in) |
 
 ## Nuzzle Free vs. Optional Premium Summary
 
@@ -86,11 +192,13 @@ bun run packages/csv-inspector/src/cli.ts --json /path/to/nighp-export.zip
 
 ## Official Documentation Pages
 
+- MCP server reference: https://nuzzle.mom/en/mcp
 - Features & walkthroughs: https://nuzzle.mom/en/app
 - Pricing (Free vs. Premium): https://nuzzle.mom/en/pricing
 - Shared family care guide: https://nuzzle.mom/en/baby-tracker-for-caregivers
 - Doctor PDF samples: https://nuzzle.mom/en/doctor-report
 - Import guide: https://nuzzle.mom/en/guides/import-baby-tracker-data
+- Export guide & CSV template: https://nuzzle.mom/en/guides/export-baby-tracker-data
 - Claude integration overview: https://nuzzle.mom/en/claude
 - ChatGPT integration overview: https://nuzzle.mom/en/chatgpt
 - Gemini integration overview: https://nuzzle.mom/en/gemini
