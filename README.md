@@ -137,6 +137,24 @@ Open the Cascade panel, click the `...` menu, and select **Open MCP config file*
 
 Save the file, refresh MCP servers in Cascade, and finish the Nuzzle OAuth 2.1 sign-in flow.
 
+### Gemini CLI
+
+Install the Nuzzle extension directly from this repository (`gemini-extension.json` configures the remote Streamable HTTP endpoint at `https://mcp.nuzzle.mom/mcp` with automatic OAuth 2.1 discovery):
+
+```bash
+gemini extensions install https://github.com/zekby/nuzzle-mcp
+```
+
+Or add the remote server directly without installing the extension:
+
+```bash
+gemini mcp add --transport http nuzzle https://mcp.nuzzle.mom/mcp
+```
+
+Start Gemini CLI, complete the Nuzzle OAuth 2.1 browser sign-in prompt (or run `/mcp auth nuzzle`), and run `/mcp` to verify the 15 tools are connected. Full setup guide:
+
+https://nuzzle.mom/en/mcp
+
 ## Glama Directory and Live Inspection
 
 [![Nuzzle Baby Tracker MCP connector](https://glama.ai/mcp/connectors/io.github.zekby/nuzzle-mcp/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.zekby/nuzzle-mcp)
