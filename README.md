@@ -11,6 +11,13 @@ Official remote Model Context Protocol (MCP) server documentation, manifest, and
 
 > Note: Public directory listings for ChatGPT, Claude, and Gemini are currently awaiting directory review. This repository documents the live OAuth-protected MCP endpoint specification and provides a local-only open-source CSV/ZIP inspection CLI for parents migrating exports from other baby trackers.
 
+## Guides and Cookbook
+
+- [`examples/clients-quickstart.md`](./examples/clients-quickstart.md): Verified configs for Claude Desktop, Claude Mobile, Claude Code, ChatGPT, Gemini CLI, Cursor, VS Code, Windsurf, and Codex
+- [`examples/parent-workflows.md`](./examples/parent-workflows.md): Copy-paste prompts for night-shift handoffs, twins feeding and sleep summaries, pediatrician prep notes, weekly routine trends, and safe logging confirmations
+- [`examples/privacy-and-scopes.md`](./examples/privacy-and-scopes.md): Shared vs. excluded data matrix, standard MCP vs. ChatGPT differences, and revoking access
+- [`CONTRIBUTING.md`](./CONTRIBUTING.md): Issue reporting, security disclosure (`support@nuzzle.mom`), and `@zekby/nuzzle-csv-inspector` development
+
 ## Remote MCP Endpoint & Authentication
 
 | Property | Value |
@@ -155,6 +162,8 @@ Start Gemini CLI, complete the Nuzzle OAuth 2.1 browser sign-in prompt (or run `
 
 https://nuzzle.mom/en/mcp
 
+For a side-by-side client matrix, verification prompts, and troubleshooting, see [`examples/clients-quickstart.md`](./examples/clients-quickstart.md). Once connected, try copy-paste workflows in [`examples/parent-workflows.md`](./examples/parent-workflows.md).
+
 ## Glama Directory and Live Inspection
 
 [![Nuzzle Baby Tracker MCP connector](https://glama.ai/mcp/connectors/io.github.zekby/nuzzle-mcp/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.zekby/nuzzle-mcp)
@@ -169,6 +178,8 @@ https://glama.ai/mcp/connectors/io.github.zekby/nuzzle-mcp
 2. **Excluded sensitive categories**: Dedicated temperature/fever readings, medicine logs, allergic reaction entries, pregnancy trackers (kicks, contractions, blood glucose), doctor summary PDFs, Emergency Info cards, and photos never leave Nuzzle to external MCP clients.
 3. **Per-category & read/write controls**: Parents choose whether an assistant is read-only or read-and-log, choose which routine categories (feeding, pumping, sleep, diapers, potty, growth, teeth, solids, activities, milestones, reminders, family) are exposed, and can revoke any grant anytime inside Nuzzle or at `https://mcp.nuzzle.mom/connect/account`.
 4. **Routine notes notice**: Free-text notes attached to permitted routine logs travel with those logs, so keep private medical details out of routine notes.
+
+See [`examples/privacy-and-scopes.md`](./examples/privacy-and-scopes.md) for the full shared vs. excluded category matrix, standard MCP vs. ChatGPT comparison, and revocation details.
 
 ## Available MCP Tools (15 Tools per Connection)
 
@@ -221,6 +232,10 @@ bun run packages/csv-inspector/src/cli.ts --json /path/to/nighp-export.zip
 - ChatGPT integration overview: https://nuzzle.mom/en/chatgpt
 - Gemini integration overview: https://nuzzle.mom/en/gemini
 - Full machine-readable reference: https://nuzzle.mom/llms-full.txt
+
+## Contributing
+
+See [`CONTRIBUTING.md`](./CONTRIBUTING.md) for issue reporting guidelines, private security disclosure (`support@nuzzle.mom`), and local development instructions for `@zekby/nuzzle-csv-inspector`.
 
 ## License
 
