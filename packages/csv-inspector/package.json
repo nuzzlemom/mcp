@@ -1,0 +1,26 @@
+{
+  "name": "@zekby/nuzzle-csv-inspector",
+  "version": "1.0.0",
+  "description": "Local-only baby tracker export inspector for Nara Baby CSV, Huckleberry CSV, and Baby Tracker (Nighp) ZIP archives.",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "nuzzle-inspect": "./src/cli.ts"
+  },
+  "scripts": {
+    "test": "bun test"
+  },
+  "keywords": [
+    "baby-tracker",
+    "csv",
+    "nara-baby",
+    "huckleberry",
+    "nighp",
+    "nuzzle",
+    "parenting"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/zekby/nuzzle-mcp"
+  }
+}
