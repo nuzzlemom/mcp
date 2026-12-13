@@ -164,13 +164,16 @@ https://nuzzle.mom/en/mcp
 
 For a side-by-side client matrix, verification prompts, and troubleshooting, see [`examples/clients-quickstart.md`](./examples/clients-quickstart.md). Once connected, try copy-paste workflows in [`examples/parent-workflows.md`](./examples/parent-workflows.md).
 
-## Glama Directory and Live Inspection
+## Directories and Live Inspection
 
 [![Nuzzle Baby Tracker MCP connector](https://glama.ai/mcp/connectors/io.github.zekby/nuzzle-mcp/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.zekby/nuzzle-mcp)
+[![Listed on mcpservers.org](https://mcpservers.org/badge.svg)](https://mcpservers.org/servers/zekby/nuzzle-mcp)
 
-You can inspect Nuzzle's live connector listing and tool schemas on Glama:
+You can inspect Nuzzle's live connector listing and tool schemas on Glama and mcpservers.org:
 
 https://glama.ai/mcp/connectors/io.github.zekby/nuzzle-mcp
+
+https://mcpservers.org/servers/zekby/nuzzle-mcp
 
 ## Privacy-by-Design Architecture
 
