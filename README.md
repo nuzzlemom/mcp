@@ -1,5 +1,7 @@
 # Nuzzle Baby Tracker MCP (`nuzzle-mcp`)
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-zekby-nuzzle-mcp-14513332/badge.svg)](https://www.tensorblock.co/mcp/servers/github-zekby-nuzzle-mcp-14513332)
+
 Official remote Model Context Protocol (MCP) server documentation, manifest, and local baby-tracker export inspector for **Nuzzle** by **Zekby LLC** (iPhone, Android, and Apple Watch).
 
 - MCP documentation: https://nuzzle.mom/en/mcp
