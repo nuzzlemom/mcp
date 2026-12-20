@@ -221,4 +221,4 @@ https://mcp.nuzzle.mom/connect/account
   Or in the Nuzzle app under `Baby Profile -> Account -> Privacy -> Connected assistants`, then reconnect cleanly in your client.
 - **Inspect live tool schemas:** View Nuzzle's live connector metadata and tool schemas on Glama:
 
-https://glama.ai/mcp/connectors/io.github.zekby/nuzzle-mcp
+https://glama.ai/mcp/connectors/io.github.nuzzlemom/mcp
