@@ -151,7 +151,7 @@ Save the file, refresh MCP servers in Cascade, and finish the Nuzzle OAuth 2.1 s
 Install the Nuzzle extension directly from this repository (`gemini-extension.json` configures the remote Streamable HTTP endpoint at `https://mcp.nuzzle.mom/mcp` with automatic OAuth 2.1 discovery):
 
 ```bash
-gemini extensions install https://github.com/zekby/nuzzle-mcp
+gemini extensions install https://github.com/nuzzlemom/mcp
 ```
 
 Or add the remote server directly without installing the extension:

@@ -114,7 +114,7 @@ If your client imports a manifest file directly, use [`mcp.json`](../mcp.json) w
 Install the official Nuzzle Gemini CLI extension directly from this repository (`gemini-extension.json` configures Streamable HTTP at `https://mcp.nuzzle.mom/mcp` with automatic OAuth 2.1 discovery):
 
 ```bash
-gemini extensions install https://github.com/zekby/nuzzle-mcp
+gemini extensions install https://github.com/nuzzlemom/mcp
 ```
 
 Or register the remote server directly without installing the extension:

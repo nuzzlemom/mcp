@@ -1,12 +1,12 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
-  "name": "io.github.zekby/nuzzle-mcp",
+  "name": "io.github.nuzzlemom/mcp",
   "title": "Nuzzle Baby Tracker MCP",
   "description": "OAuth 2.1 remote MCP for Nuzzle Baby Tracker: read and log feeds, sleep, diapers, and milestones.",
-  "version": "1.0.5",
+  "version": "1.0.6",
   "websiteUrl": "https://nuzzle.mom/en/mcp",
   "repository": {
-    "url": "https://github.com/zekby/nuzzle-mcp",
+    "url": "https://github.com/nuzzlemom/mcp",
     "source": "github",
     "id": "1494100270"
   },

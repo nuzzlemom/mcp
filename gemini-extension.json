@@ -1,6 +1,6 @@
 {
   "name": "nuzzle-mcp",
-  "version": "1.0.5",
+  "version": "1.0.6",
   "description": "Official remote OAuth 2.1 MCP server for Nuzzle Baby Tracker (iPhone, Android, Apple Watch) with 15 tools (8 read, 7 write) to read and log Cloud Synced feeds, sleep, diapers, growth, milestones, and reminders. Docs: https://nuzzle.mom/en/mcp",
   "mcpServers": {
     "nuzzle": {

@@ -17,7 +17,7 @@ The hosted remote MCP backend (`https://mcp.nuzzle.mom/mcp`) and the Nuzzle mobi
 
 Open bugs, client setup corrections, and feature requests on GitHub Issues:
 
-https://github.com/zekby/nuzzle-mcp/issues
+https://github.com/nuzzlemom/mcp/issues
 
 ### For MCP Client or Documentation Issues
 
