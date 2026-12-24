@@ -20,7 +20,7 @@ Verified configurations to connect Nuzzle's remote MCP server to Claude, ChatGPT
 
 1. Open the Nuzzle app on iPhone or Android and enable **Cloud Sync** on at least one baby profile. Local-only babies are never exposed over MCP.
 2. Decide whether you want **Read-only** (8 read tools) or **Read & log** (15 tools: 8 read + 7 write) and which routine categories to enable.
-3. Note on public directories: Nuzzle's public listings in the ChatGPT, Claude, and Gemini directories are currently awaiting directory review. The verified custom-connector and config setups below connect directly to the live OAuth-protected endpoint `https://mcp.nuzzle.mom/mcp`.
+3. Note on public directories: Nuzzle is live in ChatGPT (https://chatgpt.com/plugins/plugin_asdk_app_6b034b8239f481918cc7f3ea8276b44d) and in the public Claude connector directory (https://claude.ai/directory/nuzzle); the Gemini listing is awaiting publication. The verified custom-connector and config setups below connect directly to the live OAuth-protected endpoint `https://mcp.nuzzle.mom/mcp`.
 
 ---
 

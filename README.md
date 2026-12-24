@@ -11,7 +11,7 @@ Official remote Model Context Protocol (MCP) server documentation, manifest, and
 - Wikidata entity: https://www.wikidata.org/wiki/Q142071383
 - Remote MCP endpoint: `https://mcp.nuzzle.mom/mcp` (Streamable HTTP with OAuth 2.1)
 
-> Note: Nuzzle is live in the public Claude connector directory (https://claude.ai/directory/connectors/nuzzle). Public directory listings for ChatGPT and Gemini are currently awaiting directory review. This repository documents the live OAuth-protected MCP endpoint specification and provides a local-only open-source CSV/ZIP inspection CLI for parents migrating exports from other baby trackers.
+> Note: Nuzzle is live in ChatGPT (https://chatgpt.com/plugins/plugin_asdk_app_6b034b8239f481918cc7f3ea8276b44d) and in the public Claude connector directory (https://claude.ai/directory/nuzzle). The Gemini listing is awaiting publication. This repository documents the live OAuth-protected MCP endpoint specification and provides a local-only open-source CSV/ZIP inspection CLI for parents migrating exports from other baby trackers.
 
 ## Guides and Cookbook
 
