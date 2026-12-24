@@ -24,7 +24,7 @@ https://github.com/nuzzlemom/mcp/issues
 Please include:
 - Client name and version (for example Claude Desktop, ChatGPT, Gemini CLI, Cursor, VS Code, Windsurf, or Codex).
 - Exact error message or HTTP status code.
-- Whether **Cloud Sync** is enabled on the baby profile and whether **Read-only** or **Read & log** was selected.
+- Whether **Cloud Sync** is enabled on the baby profile and whether **Read only** or **Read and change** was selected.
 - **Never** paste OAuth access tokens, refresh tokens, authorization codes, session cookies, or personal family records into a public issue.
 
 ### For CSV or ZIP Inspector Issues
@@ -100,8 +100,8 @@ bunx @google/gemini-cli extensions validate .
 
 3. Verify documentation accuracy against the live specification:
    - Endpoint: `https://mcp.nuzzle.mom/mcp` (Streamable HTTP, OAuth 2.1 + PKCE).
-   - Tool count: 15 tools per connection (8 read + 7 write; `update_baby` on standard MCP clients vs. `update_units` on ChatGPT).
-   - Privacy invariants: `list_babies` never returns exact birth dates; ChatGPT uses animal aliases and omits age and sex; all 7 excluded health/private categories (temperatures, medicines, allergic reactions, pregnancy records, doctor summary, emergency card, photos) stay inside Nuzzle.
+   - Tool count: the same 15 core tools on every client (8 read + 7 write), plus `render_growth_chart` when MCP Apps UI is enabled (16 tools listed).
+   - Privacy invariants: every client uses animal labels and never gets saved profile names, exact birth dates, or sex; the optional `age` setting is off by default; all 7 excluded health/private categories (temperatures, medicines, allergic reactions, pregnancy records, doctor summary, emergency card, photos) stay inside Nuzzle.
    - Style: clear, natural English, zero em dashes, and cleanly formatted standalone URLs.
 
 ---
