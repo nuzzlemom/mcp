@@ -18,25 +18,27 @@ Verified configurations to connect Nuzzle's remote MCP server to Claude, ChatGPT
 
 **Before you connect:**
 
-1. Open the Nuzzle app on iPhone or Android and enable **Cloud Sync** on at least one baby profile. Local-only babies are never exposed over MCP.
-2. Decide whether you want **Read-only** (8 read tools) or **Read & log** (15 tools: 8 read + 7 write) and which routine categories to enable.
+1. Open the Nuzzle app on iPhone or Android and enable **Cloud Sync** on at least one baby profile. Local-only babies are never exposed over MCP. The family owner's AI-read switch for that baby (`Settings -> Privacy -> Nuzzle Chat`) must be on too.
+2. Decide whether you want **Read only** (8 core read tools) or **Read and change** (15 core tools: 8 read + 7 write), and which of the 8 grouped data switches to turn on: Feeding and pumping, Sleep, Diapers, Growth and teeth, Solids, Activities and milestones, Reminders, and Family. Each switch covers its whole group, not one tracker. **Read and change** lets the assistant add, edit, or delete permitted records and update reminders, measurement units, or family access within your account role and selected groups. Either mode can also use `render_growth_chart` when MCP Apps UI is enabled and growth is shared.
 3. Note on public directories: Nuzzle is live in ChatGPT (https://chatgpt.com/plugins/plugin_asdk_app_6b034b8239f481918cc7f3ea8276b44d) and in the public Claude connector directory (https://claude.ai/directory/nuzzle); the Gemini listing is awaiting publication. The verified custom-connector and config setups below connect directly to the live OAuth-protected endpoint `https://mcp.nuzzle.mom/mcp`.
 
 ---
 
 ## Client Matrix
 
-| Client | Setup Surface / File | Remote Key | 7th Write Tool |
-| --- | --- | --- | --- |
-| Claude Desktop & claude.ai | Custom Connector UI | Remote URL | `update_baby` |
-| Claude Mobile (iOS & Android) | Synced from Claude account | Remote URL (via web/Desktop) | `update_baby` |
-| Claude Code CLI | `claude mcp add` | `--transport http` | `update_baby` |
-| ChatGPT (Web, Desktop, Mobile) | Custom MCP server UI / `mcp.json` | Streamable HTTP + OAuth | `update_units` |
-| Gemini CLI | `gemini extensions install` or `gemini mcp add` | `type: "http"` | `update_baby` |
-| Cursor (Grok Build) | `.cursor/mcp.json` or `~/.cursor/mcp.json` | `url` | `update_baby` |
-| VS Code (GitHub Copilot) | `.vscode/mcp.json` or user `mcp.json` | `servers` + `"type": "http"` + `url` | `update_baby` |
-| Windsurf (Devin Desktop) | `~/.codeium/windsurf/mcp_config.json` or `~/.config/devin/mcp_config.json` | `serverUrl` | `update_baby` |
-| Codex CLI | `~/.codex/config.toml` | `[mcp_servers.nuzzle]` + `url` | `update_baby` |
+Every client gets the same 15 core tools (8 read + 7 write), plus `render_growth_chart` when MCP Apps UI is enabled (16 tools listed). Only the setup differs.
+
+| Client | Setup Surface / File | Remote Key |
+| --- | --- | --- |
+| Claude Desktop & claude.ai | Custom Connector UI | Remote URL |
+| Claude Mobile (iOS & Android) | Synced from Claude account | Remote URL (via web/Desktop) |
+| Claude Code CLI | `claude mcp add` | `--transport http` |
+| ChatGPT (Web, Desktop, Mobile) | Custom MCP server UI / `mcp.json` | Streamable HTTP + OAuth |
+| Gemini CLI | `gemini extensions install` or `gemini mcp add` | `type: "http"` |
+| Cursor (Grok Build) | `.cursor/mcp.json` or `~/.cursor/mcp.json` | `url` |
+| VS Code (GitHub Copilot) | `.vscode/mcp.json` or user `mcp.json` | `servers` + `"type": "http"` + `url` |
+| Windsurf (Devin Desktop) | `~/.codeium/windsurf/mcp_config.json` or `~/.config/devin/mcp_config.json` | `serverUrl` |
+| Codex CLI | `~/.codex/config.toml` | `[mcp_servers.nuzzle]` + `url` |
 
 ---
 
@@ -51,7 +53,7 @@ Claude Desktop and `claude.ai` connect natively to remote OAuth 2.1 MCP servers 
 3. Name it `Nuzzle` and paste the remote server URL:
    `https://mcp.nuzzle.mom/mcp`
 4. Click **Add**, then **Connect**.
-5. Sign in with your Nuzzle account and choose which Cloud Synced babies, categories, profile visibility switches, and read/write permissions to grant.
+5. Sign in with your Nuzzle account and choose which Cloud Synced babies, categories, and read/write permissions to grant, and whether to turn on age-based results (off by default).
 
 ### Claude Mobile (iOS and Android)
 
@@ -66,7 +68,7 @@ Claude mobile apps automatically sync custom connectors added to your Claude acc
 claude mcp add --transport http nuzzle https://mcp.nuzzle.mom/mcp
 ```
 
-Then run `/mcp` inside Claude Code to launch the OAuth 2.1 browser sign-in flow and confirm the 15 tools are loaded.
+Then run `/mcp` inside Claude Code to launch the OAuth 2.1 browser sign-in flow and confirm the 15 core tools are loaded (16 tools are listed when `render_growth_chart` is enabled).
 
 ---
 
@@ -81,7 +83,7 @@ https://chatgpt.com/plugins
 3. Enter `Nuzzle` as the name, set the remote URL to `https://mcp.nuzzle.mom/mcp`, select **Streamable HTTP** with **OAuth** authentication, and click **Create**.
 4. Complete the Nuzzle OAuth sign-in prompt to choose babies, categories, and read/write permissions. Once installed on your ChatGPT account, Nuzzle is available across ChatGPT web, desktop, and mobile chats.
 
-If your client imports a manifest file directly, use [`mcp.json`](../mcp.json) with OpenAI Dynamic Client Registration metadata:
+If your client imports a manifest file directly, use [`mcp.json`](../mcp.json) with OpenAI (ChatGPT) Dynamic Client Registration metadata:
 
 ```json
 {
@@ -102,10 +104,7 @@ If your client imports a manifest file directly, use [`mcp.json`](../mcp.json) w
 }
 ```
 
-**ChatGPT-specific behavior:**
-
-- Child name, age, and sex are omitted from profile fields. Each child uses a parent-chosen animal alias (for example `🐻 Bear`, `🐰 Bunny`, `🐼 Panda`, `🐨 Koala`), so you can refer to your child as `🐻` or `Bear`.
-- ChatGPT receives `update_units` as its 7th write tool instead of `update_baby`.
+ChatGPT gets the same tools, animal labels, and privacy limits as every other client.
 
 ---
 
@@ -123,7 +122,7 @@ Or register the remote server directly without installing the extension:
 gemini mcp add --transport http nuzzle https://mcp.nuzzle.mom/mcp
 ```
 
-Start Gemini CLI, finish the browser OAuth 2.1 sign-in prompt (or run `/mcp auth nuzzle`), and run `/mcp` to verify that all 15 Nuzzle tools are connected.
+Start Gemini CLI, finish the browser OAuth 2.1 sign-in prompt (or run `/mcp auth nuzzle`), and run `/mcp` to verify that the 15 core Nuzzle tools are connected (16 tools are listed when `render_growth_chart` is enabled).
 
 ---
 
@@ -197,28 +196,31 @@ Start Codex CLI and complete the browser OAuth 2.1 flow when prompted.
 
 ## Verify Your Connection
 
-After signing in, run this safe read-only prompt in your client:
+After signing in, run this safe prompt, which only reads data:
 
 ```text
-Call list_babies and summarize my connected child labels, time zone, units, allowed categories, whether write access is enabled, and if a sleep timer is running.
+Call list_babies and summarize my connected child labels, time zone, units, the shares and can_log summaries for each child, and if a sleep timer started within the last 16 hours is running (use list_records to check older open timers). Treat shares and can_log as connection-level settings, not proof that I can see every tracker or write every record.
 ```
 
 Expected behavior:
-- Returns only babies with **Cloud Sync** enabled that you selected during OAuth sign-in.
-- Never returns an exact birth date.
-- Shows your exact allowed categories and read-only vs. read-and-log status.
+- Returns only babies selected for this connection that have **Cloud Sync** on, the owner's AI-read switch on, and your family access still in place.
+- Labels each child with an animal such as `🐻 Bear` or `🐰 Bunny`, on every client. You can type `🐻` or `Bear`.
+- Never returns your child's saved profile name, exact birth date, or sex.
+- Shows `shares` for each baby: a connection-level summary of record kinds, not a guarantee of access to every individual tracker. Caregiver permissions still apply per tracker, so `feed` can appear when you can see only some feeding trackers. Reminders, Family, and the `age` setting are not in this list.
+- Shows `can_log` for each baby: a connection-level summary of the write setting and your family access, not permission to write every record. It can be `false` on a **Read and change** connection. Family-management or reminder write access alone can make it `true`, even when no baby tracker is writable for you.
 
 ---
 
 ## Troubleshooting
 
-- **Empty baby list:** Open Nuzzle on iPhone or Android and confirm **Cloud Sync** is enabled for the baby profile, then reconnect or update your grant.
-- **Write tool rejected:** Your connection is currently set to **Read-only**, or the target routine category is toggled off. Update permissions or reconnect via the account management page.
+- **Empty baby list:** Open Nuzzle on iPhone or Android and confirm **Cloud Sync** is enabled for the baby profile. Also check that the family owner's AI-read switch is on for that baby (`Settings -> Privacy -> Nuzzle Chat`; the per-baby switches show while Nuzzle Chat is on), that you still have family access to the baby, and that the baby is selected for this connection.
+- **Write tool rejected:** Your connection may be set to **Read only**, the data switch for that group may be off, or your own family access may not allow that change (this can happen even when `can_log` is `true`). Update the connection on the account management page, or ask a family manager to change your access in the Nuzzle app.
+- **Milestones or sleep forecast refused:** `list_milestones` and `get_sleep_forecast` need the optional `age` setting, which is off by default. Turn it on for the connection. Sleep forecasts also require Premium. They start at 2 months, use the previous 7 days, and need enough sleep history, so a younger baby or a new log gets no predicted window yet.
 - **Need to reset or revoke OAuth tokens:** Remove the connection at:
 
 https://mcp.nuzzle.mom/connect/account
 
-  Or in the Nuzzle app under `Baby Profile -> Account -> Privacy -> Connected assistants`, then reconnect cleanly in your client.
+  Or in the Nuzzle app under `Settings -> Privacy -> Connected assistants`, then reconnect cleanly in your client.
 - **Inspect live tool schemas:** View Nuzzle's live connector metadata and tool schemas on Glama:
 
 https://glama.ai/mcp/connectors/io.github.nuzzlemom/mcp

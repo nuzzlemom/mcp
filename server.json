@@ -45,7 +45,10 @@
           "watchOS"
         ],
         "toolCount": 15,
-        "privacyModel": "list_babies never shares exact birth dates; standard MCP switches for name, calculated age, and sex; ChatGPT omits age and sex with animal aliases; excludes temperature, medicine, allergy, pregnancy, doctor PDFs, emergency cards, and photos"
+        "conditionalUiTools": [
+          "render_growth_chart"
+        ],
+        "privacyModel": "every client gets stable animal labels instead of saved profile names, exact birth dates, or sex; optional age setting (off by default) enables age-matched milestone checklists and sleep forecasts, while recorded milestone answers and notes remain readable via list_records when Activities and milestones is on; family sharing off by default; excludes temperature, medicine, allergy, pregnancy, doctor PDFs, emergency cards, and photos"
       }
     }
   }
