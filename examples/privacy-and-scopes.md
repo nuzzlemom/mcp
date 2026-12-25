@@ -45,13 +45,13 @@ The following 7 categories are permanently excluded at the MCP server layer. The
 | 6 | **Emergency card** | Emergency Info cards |
 | 7 | **Photos** | All photos stored in Nuzzle |
 
-> **Important warning about free-text routine notes:** Notes on **shared** feeding, pumping, sleep, potty, and milestone records travel with those records when an assistant reads them. Diaper, growth, teeth, solids, and activity records are returned without notes, though a custom food name you typed is included with a solids record. Keep private medical details, fever numbers, medication names, or personal identifiers out of routine notes if you do not want connected assistants to read them.
+> **Important warning about free-text routine notes:** Notes on **shared** feeding, pumping, sleep, potty, and milestone records travel with those records when most assistants read them. Diaper, growth, teeth, solids, and activity records are returned without notes, though a custom food name you typed is included with a solids record. Keep private medical details, fever numbers, medication names, or personal identifiers out of routine notes if you do not want connected assistants to read them. **Meta (Muse) exception:** Meta (Muse) receives no free-text notes at all, and `list_records` does not search notes for Muse.
 
 ---
 
 ## 3. Profile Privacy and Consent Defaults
 
-These rules are the same for Claude, ChatGPT, Gemini CLI, Cursor, VS Code, Windsurf, and Codex.
+These rules are the same for Claude, ChatGPT, Gemini CLI, Cursor, VS Code, Windsurf, and Codex. Meta (Muse) applies stricter defaults: it is restricted to `openid offline_access` OAuth scopes only (rejecting `email`, `profile`, and OIDC UserInfo identity claims), receives no free-text notes, lists the 15 non-widget tools (no `render_growth_chart`), and is strictly for adult parents and caregivers aged 18 or over.
 
 ### Profile Details
 

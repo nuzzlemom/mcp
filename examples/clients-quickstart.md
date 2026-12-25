@@ -20,7 +20,7 @@ Verified configurations to connect Nuzzle's remote MCP server to Claude, ChatGPT
 
 1. Open the Nuzzle app on iPhone or Android and enable **Cloud Sync** on at least one baby profile. Local-only babies are never exposed over MCP. The family owner's AI-read switch for that baby (`Settings -> Privacy -> Nuzzle Chat`) must be on too.
 2. Decide whether you want **Read only** (8 core read tools) or **Read and change** (15 core tools: 8 read + 7 write), and which of the 8 grouped data switches to turn on: Feeding and pumping, Sleep, Diapers, Growth and teeth, Solids, Activities and milestones, Reminders, and Family. Each switch covers its whole group, not one tracker. **Read and change** lets the assistant add, edit, or delete permitted records and update reminders, measurement units, or family access within your account role and selected groups. Either mode can also use `render_growth_chart` when MCP Apps UI is enabled and growth is shared.
-3. Note on public directories: Nuzzle is live in ChatGPT (https://chatgpt.com/plugins/plugin_asdk_app_6b034b8239f481918cc7f3ea8276b44d) and in the public Claude connector directory (https://claude.ai/directory/nuzzle); the Gemini listing is awaiting publication. The verified custom-connector and config setups below connect directly to the live OAuth-protected endpoint `https://mcp.nuzzle.mom/mcp`.
+3. Note on public directories: Nuzzle is live in ChatGPT (https://chatgpt.com/plugins/plugin_asdk_app_6b034b8239f481918cc7f3ea8276b44d) and in the public Claude connector directory (https://claude.ai/directory/nuzzle); the Gemini and Meta Muse listings are awaiting publication. The verified custom-connector and config setups below connect directly to the live OAuth-protected endpoint `https://mcp.nuzzle.mom/mcp`.
 
 ---
 
@@ -39,6 +39,7 @@ Every client gets the same 15 core tools (8 read + 7 write), plus `render_growth
 | VS Code (GitHub Copilot) | `.vscode/mcp.json` or user `mcp.json` | `servers` + `"type": "http"` + `url` |
 | Windsurf (Devin Desktop) | `~/.codeium/windsurf/mcp_config.json` or `~/.config/devin/mcp_config.json` | `serverUrl` |
 | Codex CLI | `~/.codex/config.toml` | `[mcp_servers.nuzzle]` + `url` |
+| Meta Muse (awaiting publication) | Muse Connectors UI (public PKCE client `nuzzle-muse`) | Streamable HTTP + OAuth (`openid offline_access`) |
 
 ---
 
@@ -191,6 +192,12 @@ url = "https://mcp.nuzzle.mom/mcp"
 ```
 
 Start Codex CLI and complete the browser OAuth 2.1 flow when prompted.
+
+---
+
+## 8. Meta Muse (Awaiting Publication)
+
+Nuzzle's public Meta Muse listing is awaiting publication. Meta Muse uses the same remote endpoint (`https://mcp.nuzzle.mom/mcp`) with public PKCE S256 client `nuzzle-muse`, restricts OAuth scopes to `openid offline_access` only (rejecting `email`, `profile`, and OIDC UserInfo identity claims), exposes the 15 non-widget tools (no `render_growth_chart`), and receives no free-text notes. See [`./muse.md`](./muse.md) for setup details, voice examples, and the Charm card prompt.
 
 ---
 
