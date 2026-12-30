@@ -3,7 +3,7 @@
   "name": "io.github.nuzzlemom/mcp",
   "title": "Nuzzle Baby Tracker MCP",
   "description": "OAuth 2.1 remote MCP for Nuzzle Baby Tracker: read and log feeds, sleep, diapers, and milestones.",
-  "version": "1.0.6",
+  "version": "1.0.7",
   "websiteUrl": "https://nuzzle.mom/en/mcp",
   "repository": {
     "url": "https://github.com/nuzzlemom/mcp",
@@ -48,7 +48,7 @@
         "conditionalUiTools": [
           "render_growth_chart"
         ],
-        "privacyModel": "every client gets stable animal labels instead of saved profile names, exact birth dates, or sex; optional age setting (off by default) enables age-matched milestone checklists and sleep forecasts, while recorded milestone answers and notes remain readable via list_records when Activities and milestones is on; family sharing off by default; excludes temperature, medicine, allergy, pregnancy, doctor PDFs, emergency cards, and photos"
+        "privacyModel": "every client gets stable animal labels instead of saved profile names, exact birth dates, or sex; optional age setting (off by default) enables age-matched milestone checklists and sleep forecasts, while recorded milestone answers and notes remain readable via list_records when Activities and milestones is on (Meta Muse receives no free-text notes, does not search notes, and allows only openid offline_access OAuth scopes); family sharing off by default; excludes temperature, medicine, allergy, pregnancy, doctor PDFs, emergency cards, and photos"
       }
     }
   }

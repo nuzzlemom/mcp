@@ -45,13 +45,13 @@ The following 7 categories are permanently excluded at the MCP server layer. The
 | 6 | **Emergency card** | Emergency Info cards |
 | 7 | **Photos** | All photos stored in Nuzzle |
 
-> **Important warning about free-text routine notes:** Notes on **shared** feeding, pumping, sleep, potty, and milestone records travel with those records when an assistant reads them. Diaper, growth, teeth, solids, and activity records are returned without notes, though a custom food name you typed is included with a solids record. Keep private medical details, fever numbers, medication names, or personal identifiers out of routine notes if you do not want connected assistants to read them.
+> **Important warning about free-text routine notes:** Notes on **shared** feeding, pumping, sleep, potty, and milestone records travel with those records when most assistants read them. Diaper, growth, teeth, solids, and activity records are returned without notes, though a custom food name you typed is included with a solids record. Keep private medical details, fever numbers, medication names, or personal identifiers out of routine notes if you do not want connected assistants to read them. **Meta (Muse) exception:** Meta (Muse) receives no free-text notes at all, and `list_records` does not search notes for Muse.
 
 ---
 
 ## 3. Profile Privacy and Consent Defaults
 
-These rules are the same for Claude, ChatGPT, Gemini CLI, Cursor, VS Code, Windsurf, and Codex.
+These rules are the same for Claude, ChatGPT, Gemini CLI, Cursor, VS Code, Windsurf, and Codex. Meta (Muse) applies stricter defaults: it is restricted to `openid offline_access` OAuth scopes only (rejecting `email`, `profile`, and OIDC UserInfo identity claims), receives no free-text notes, lists the 15 non-widget tools for isolated provisioned reviewers while awaiting publication (zero tools for general users, and never `render_growth_chart`), and is strictly for adult parents and caregivers aged 18 or over (or the local age of majority, if higher).
 
 ### Profile Details
 
@@ -82,7 +82,7 @@ You can switch to **Read only** and change any other choice before you approve.
 
 ## 4. Tool Access Matrix (15 Core Tools plus a Growth Chart)
 
-Every client gets the same 15 core tools. When MCP Apps UI is enabled, connections also list `render_growth_chart`, for 16 tools in total. It shows raw weight, length, and head measurements only, with no percentiles.
+Approved and custom/unlisted clients get the same 15 core tools. When MCP Apps UI is enabled, eligible connections also list `render_growth_chart`, for 16 tools in total. Pending official directories (Gemini and Meta Muse) expose zero tools to general users until published; isolated Muse reviewers receive the 15 non-widget tools, and Muse never receives `render_growth_chart`. The chart shows raw weight, length, and head measurements only, with no percentiles.
 
 | Access Mode | Tools Permitted | Notes |
 | --- | --- | --- |
@@ -108,12 +108,13 @@ https://mcp.nuzzle.mom/connect/account
 
 Open Nuzzle on iPhone or Android and go to:
 
-`Settings -> Privacy -> Connected assistants`
+`Settings -> ChatGPT and Claude`
 
 ### What Happens When You Revoke Access
 
+- **Ongoing access while connected:** While a connection stays active, the assistant can access the records you allow, including new entries, until you remove it.
 - **Removing a connection in Nuzzle (app or web):** Immediately deletes the connection, its consent, and its OAuth access and refresh tokens. The assistant can no longer read records or log new entries, and a token issued before the removal gets a `401` response. Your permission history stays in Nuzzle until you delete your account.
-- **Disconnecting only inside your AI client:** The connection can stay listed in Nuzzle until you remove it there.
+- **Disconnecting inside your AI client:** A valid OAuth revocation request from the client ends the matching grant and clears its consent and tokens immediately. Otherwise, disconnecting only inside the client may leave the connection listed in Nuzzle until you remove it there.
 - **Turning off Cloud Sync for one baby:** Erases that baby's cloud copy and stops sharing that baby. The connection and your other synced babies stay active until you remove them.
 - **Erasing the cloud copy of your whole account:** Revokes every connected assistant, so tokens issued before the erasure get a `401` response. A `403` response applies only when a connection that is still valid reaches the server while the account's cloud copy is off.
 - **Data already received by the assistant:** Records the assistant already received stay in your assistant account under that provider's own terms and privacy policy. Removing the connection in Nuzzle does not delete them.

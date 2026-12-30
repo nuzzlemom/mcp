@@ -11,11 +11,13 @@ Official remote Model Context Protocol (MCP) server documentation, manifest, and
 - Wikidata entity: https://www.wikidata.org/wiki/Q142071383
 - Remote MCP endpoint: `https://mcp.nuzzle.mom/mcp` (Streamable HTTP with OAuth 2.1)
 
-> Note: Nuzzle is live in ChatGPT (https://chatgpt.com/plugins/plugin_asdk_app_6b034b8239f481918cc7f3ea8276b44d) and in the public Claude connector directory (https://claude.ai/directory/nuzzle). The Gemini listing is awaiting publication. This repository documents the live OAuth-protected MCP endpoint specification and provides a local-only open-source CSV/ZIP inspection CLI for parents migrating exports from other baby trackers.
+> Note: Nuzzle is live in ChatGPT (https://chatgpt.com/plugins/plugin_asdk_app_6b034b8239f481918cc7f3ea8276b44d) and in the public Claude connector directory (https://claude.ai/directory/nuzzle). The Gemini and Meta Muse listings are awaiting publication. This repository documents the live OAuth-protected MCP endpoint specification and provides a local-only open-source CSV/ZIP inspection CLI for parents migrating exports from other baby trackers.
 
 ## Guides and Cookbook
 
+- [`TOOLS.md`](./TOOLS.md): Generated schema reference for every MCP tool (inputs, outputs, side effects, errors, and limits)
 - [`examples/clients-quickstart.md`](./examples/clients-quickstart.md): Verified configs for Claude Desktop, Claude Mobile, Claude Code, ChatGPT, Gemini CLI, Cursor, VS Code, Windsurf, and Codex
+- [`examples/muse.md`](./examples/muse.md): Meta Muse OAuth details, privacy limits, voice examples, and Charm card prompt (listing awaiting publication)
 - [`examples/parent-workflows.md`](./examples/parent-workflows.md): Copy-paste prompts for night-shift handoffs, twins feeding and sleep summaries, pediatrician prep notes, weekly routine trends, and safe logging confirmations
 - [`examples/privacy-and-scopes.md`](./examples/privacy-and-scopes.md): Shared vs. excluded data matrix, animal labels, the optional `age` setting, consent defaults, and revoking access
 - [`CONTRIBUTING.md`](./CONTRIBUTING.md): Issue reporting, security disclosure (`support@nuzzle.mom`), and `@zekby/nuzzle-csv-inspector` development
@@ -56,7 +58,7 @@ Example client manifest ([`mcp.json`](./mcp.json)):
 
 Remote MCP Endpoint: `https://mcp.nuzzle.mom/mcp` (Streamable HTTP, OAuth 2.1 with PKCE and Dynamic Client Registration).
 
-A child is available via MCP only when **Cloud Sync** is on for that child, the owner's per-baby AI-read switch is on (`Settings -> Privacy -> Nuzzle Chat`), and your own family access in Nuzzle still covers that child. The assistant never sees more than you can. During OAuth sign-in you choose **Read only** or **Read and change**, which of the 8 grouped data switches are on, and whether age-based results are on (off by default). **Read and change** lets the assistant add, edit, or delete permitted records and update reminders, measurement units, or family access within your account role and selected groups. Every client sees an animal label such as `🐻 Bear` instead of your child's saved name, exact birth date, or sex. You can change or revoke access anytime in the app under `Settings -> Privacy -> Connected assistants` or at:
+A child is available via MCP only when **Cloud Sync** is on for that child, the owner's per-baby AI-read switch is on (`Settings -> Privacy -> Nuzzle Chat`), and your own family access in Nuzzle still covers that child. The assistant never sees more than you can. During OAuth sign-in you choose **Read only** or **Read and change**, which of the 8 grouped data switches are on, and whether age-based results are on (off by default). **Read and change** lets the assistant add, edit, or delete permitted records and update reminders, measurement units, or family access within your account role and selected groups. Every client sees an animal label such as `🐻 Bear` instead of your child's saved name, exact birth date, or sex. While connected, the assistant has ongoing access to the records you allow, including new entries, until you remove it. You can change or revoke access anytime in the app under `Settings -> ChatGPT and Claude` or at:
 
 https://mcp.nuzzle.mom/connect/account
 
@@ -182,14 +184,14 @@ https://mcpservers.org/servers/zekby/nuzzle-mcp
 1. **Animal labels on every client**: Each child appears under a stable animal label for your account (for example `🐻 Bear` or `🐰 Bunny`). The saved profile name, exact birth date, and sex are never shared as profile fields, and no setting turns them on. The one optional profile setting, `age`, is off by default and only allows `list_milestones` and `get_sleep_forecast`. Age-based results can reveal an approximate age.
 2. **Excluded sensitive categories**: Dedicated temperature/fever readings, medicine logs, allergic reaction entries, pregnancy trackers (kicks, contractions, blood glucose), doctor summary PDFs, Emergency Info cards, and photos never leave Nuzzle to external MCP clients.
 3. **Grouped data & read/write controls**: Parents choose **Read only** or **Read and change** and set 8 grouped data switches: Feeding and pumping, Sleep, Diapers (includes potty logs), Growth and teeth, Solids, Activities and milestones, Reminders, and Family. Each switch covers its whole group; the consent page has no separate per-tracker switches. **Read and change** lets the assistant add, edit, or delete permitted records and update reminders, measurement units, or family access within your account role and selected groups. Parents can revoke any grant anytime in the app or at `https://mcp.nuzzle.mom/connect/account`. Family is off by default because it can expose caregiver names and invite details.
-4. **Routine notes notice**: Free-text notes on shared feeding, pumping, sleep, potty, and milestone records travel with those records, so keep private medical details out of them.
+4. **Routine notes notice**: Free-text notes on shared feeding, pumping, sleep, potty, and milestone records travel with those records for most clients, so keep private medical details out of them. Meta (Muse) is stricter: it receives no free-text notes at all, `list_records` does not search notes for it, its OAuth scopes are limited to `openid offline_access` only, and it exposes zero tools to general users while awaiting publication (15 non-widget tools to isolated provisioned reviewers, never `render_growth_chart`).
 5. **Cloud Sync boundary**: Turning off Cloud Sync for one baby erases that baby's cloud copy and stops sharing that baby. The connection and your other synced babies stay active until you remove them. Erasing the cloud copy of your whole account revokes every connected assistant.
 
 See [`examples/privacy-and-scopes.md`](./examples/privacy-and-scopes.md) for the full shared vs. excluded category matrix, consent defaults, and revocation details.
 
 ## Available MCP Tools (15 Core Tools plus a Growth Chart)
 
-Every client gets the same **15 core tools** (**8 read + 7 write**). When MCP Apps UI is enabled on the server, the connection also lists the read tool `render_growth_chart`, for 16 tools in total. No tool can change a baby's name, birth date, or sex; do that in the Nuzzle app.
+Approved and custom/unlisted clients get the same **15 core tools** (**8 read + 7 write**). When MCP Apps UI is enabled on the server, eligible connections also list the read tool `render_growth_chart`, for 16 tools in total. Pending official directories (Gemini and Meta Muse) expose zero tools to general users until published (15 non-widget tools to isolated Muse reviewers, and Muse never receives `render_growth_chart`). No tool can change a baby's name, birth date, or sex; do that in the Nuzzle app.
 
 | Tool | Kind | Purpose |
 | --- | --- | --- |
@@ -207,7 +209,7 @@ Every client gets the same **15 core tools** (**8 read + 7 write**). When MCP Ap
 | `delete_record` | Write | Remove an entry by its record handle from `list_records` |
 | `timer` | Write | Start, pause, resume, or stop a running sleep timer |
 | `update_reminder` | Write | Create, edit, mute, unmute, or delete a weekly reminder; new reminders ring only for you, and muting a family reminder mutes it only for you |
-| `update_family` | Write | Invite a caregiver as editor or viewer, switch a person between those two presets, or remove a person (owner only), if your own family role allows it. Editor invites, access changes, and removals work only when the connection covers every active child in the family; viewer access needs Premium |
+| `update_family` | Write | Invite a caregiver as editor or viewer (covering every shared, readable child in that family; up to 10 new invites/family/hour), switch a person between those two presets, or remove a person (owner only), if your own family role allows it. Editor invites, access changes, and removals work only when the connection covers every active child in the family; viewer access needs Premium |
 | `update_units` | Write | Switch your own display units for all your babies, including babies you did not share (mL or oz, kg or lb, cm or in); it does not share those babies' logs |
 
 ## Nuzzle Free vs. Optional Premium Summary
@@ -239,6 +241,7 @@ bun run packages/csv-inspector/src/cli.ts --json /path/to/nighp-export.zip
 - Claude integration overview: https://nuzzle.mom/en/claude
 - ChatGPT integration overview: https://nuzzle.mom/en/chatgpt
 - Gemini integration overview: https://nuzzle.mom/en/gemini
+- Meta Muse integration overview: https://nuzzle.mom/en/muse
 - Full machine-readable reference: https://nuzzle.mom/llms-full.txt
 
 ## Contributing
