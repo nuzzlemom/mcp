@@ -26,7 +26,7 @@ Verified configurations to connect Nuzzle's remote MCP server to Claude, ChatGPT
 
 ## Client Matrix
 
-Every client gets the same 15 core tools (8 read + 7 write), plus `render_growth_chart` when MCP Apps UI is enabled (16 tools listed). Only the setup differs.
+Approved and custom/unlisted clients get the same 15 core tools (8 read + 7 write), plus `render_growth_chart` when MCP Apps UI is enabled (16 tools listed). Pending official directories (Gemini and Meta Muse) expose zero tools to general users until published; isolated Muse reviewers receive the 15 non-widget tools, and Muse never receives `render_growth_chart`. Only the setup differs.
 
 | Client | Setup Surface / File | Remote Key |
 | --- | --- | --- |
@@ -197,7 +197,7 @@ Start Codex CLI and complete the browser OAuth 2.1 flow when prompted.
 
 ## 8. Meta Muse (Awaiting Publication)
 
-Nuzzle's public Meta Muse listing is awaiting publication. Meta Muse uses the same remote endpoint (`https://mcp.nuzzle.mom/mcp`) with public PKCE S256 client `nuzzle-muse`, restricts OAuth scopes to `openid offline_access` only (rejecting `email`, `profile`, and OIDC UserInfo identity claims), exposes the 15 non-widget tools (no `render_growth_chart`), and receives no free-text notes. See [`./muse.md`](./muse.md) for setup details, voice examples, and the Charm card prompt.
+Nuzzle's public Meta Muse listing is awaiting publication. While pending, general Muse users receive zero tools; isolated provisioned reviewers receive the 15 non-widget tools (no `render_growth_chart`). Meta Muse uses the same remote endpoint (`https://mcp.nuzzle.mom/mcp`) with public PKCE S256 client `nuzzle-muse`, restricts OAuth scopes to `openid offline_access` only (rejecting `email`, `profile`, and OIDC UserInfo identity claims), and receives no free-text notes. See [`./muse.md`](./muse.md) for setup details, voice examples, and the Charm card prompt.
 
 ---
 
@@ -227,7 +227,7 @@ Expected behavior:
 
 https://mcp.nuzzle.mom/connect/account
 
-  Or in the Nuzzle app under `Settings -> Privacy -> Connected assistants`, then reconnect cleanly in your client.
+  Or in the Nuzzle app under `Settings -> ChatGPT and Claude`, then reconnect cleanly in your client.
 - **Inspect live tool schemas:** View Nuzzle's live connector metadata and tool schemas on Glama:
 
 https://glama.ai/mcp/connectors/io.github.nuzzlemom/mcp

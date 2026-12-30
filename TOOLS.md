@@ -5,7 +5,7 @@ Written by `bun scripts/connector-tool-docs.ts` from the schemas the server list
 - Server: `https://mcp.nuzzle.mom/mcp` (Streamable HTTP)
 - Sign-in: OAuth with PKCE S256. A call without a valid token answers HTTP 401.
 - Rate limit: 200 requests in 10 seconds for each IP address.
-- Refusals: a tool that cannot do what was asked answers `isError: true` and one plain sentence that says why and what to do.
+- Refusals and status handling: invalid arguments, missing permissions, or disallowed scopes answer `isError: true` with one plain sentence saying why and what to do. Write tools can also return structured non-error outcomes (`not_saved`, `not_deleted`, `already_saved`, or mixed per-record results in `log_records`) with a `reason` string.
 - Babies: every tool except `list_babies` takes the animal label from `list_babies`, such as 🐻 Bear. Child names, birth dates and sex stay in Nuzzle.
 - Muse: 15 tools are submitted. Every tool except `render_growth_chart`. Meta (Muse) receives no notes.
 
@@ -231,7 +231,7 @@ Create, edit, mute, unmute, or delete a recurring weekly reminder for the baby (
 | `delete` | boolean | no | true deletes the reminder; given alone with reminder. |
 
 - Output: `baby`, `status`, `reminder`, `reason`
-- Side effect: Creates, changes, mutes or deletes one weekly reminder. It then rings on the family's phones.
+- Side effect: Creates, changes, mutes or deletes one weekly reminder. A newly created reminder uses audience: "me" and rings only on the connected caregiver's devices; editing an existing shared reminder keeps its existing audience.
 - Errors: The connection may read but not log. The reminder handle is unknown. The label is empty or longer than 100 characters.
 - Limits: One reminder in one call.
 
@@ -253,7 +253,7 @@ Change this caregiver's measurement units for all babies. Use when switching mil
 
 ## Sensitive write
 
-They delete data or change who has access. They also need logging to be allowed, and the assistant should ask first.
+They delete data or change who has access. They are classified as sensitive writes under Nuzzle policy, require logging to be allowed, and the assistant should confirm with the caregiver first. On the wire, update_record, update_reminder, update_units, delete_record, and update_family all carry destructiveHint: true.
 
 ### delete_record
 
@@ -276,12 +276,12 @@ Create a family invite link and code for a partner or caregiver, switch a caregi
 | Input | Type | Required | Meaning |
 |---|---|---|---|
 | `baby` | string, up to 80 characters | yes | The exact animal label returned by list_babies, such as 🐻 Bear. |
-| `invite` | object | no | Makes an invite code and link; given alone with baby. |
+| `invite` | object: `access` (editor, viewer); `name`? (string, up to 40 characters) | no | Makes an invite code and link; given alone with baby. |
 | `person` | string | no | A person from list_family, for access or remove. |
 | `access` | editor, viewer | no | With person: their new access. |
 | `remove` | boolean | no | true, with person: they leave the family and every child in it. Owner only. |
 
 - Output: `baby`, `status`, `invite`, `person`, `removed`, `reason`
-- Side effect: Creates an invite link, changes one person's access or removes one person from the baby's family.
+- Side effect: Creates a family invite link and code covering every shared, readable child in that baby's family (confirm the affected children with the caregiver first), changes one person's access, or removes one person from the family.
 - Errors: The connection may read but not log. Only an owner, or a person the owner lets manage the family, may do this. The connected parent cannot change their own access. Viewer access needs Nuzzle Premium.
-- Limits: One invite or one person in one call.
+- Limits: One invite or one person in one call. Up to 10 new invites per family per hour. An editor invite, access change, or removal requires the connection to see every non-archived child in that family.

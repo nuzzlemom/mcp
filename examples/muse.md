@@ -13,9 +13,9 @@ Nuzzle's public Meta Muse listing is awaiting publication. This guide documents 
 | Protected Resource Metadata | `https://mcp.nuzzle.mom/.well-known/oauth-protected-resource/mcp` |
 | Authorization Server Metadata | `https://api.nuzzle.mom/.well-known/oauth-authorization-server/api/auth` |
 | Allowed OAuth Scopes | `openid offline_access` only (`email`, `profile`, and OIDC UserInfo identity claims are rejected for Muse) |
-| Tools Exposed to Muse | 15 tools (all core tools except `render_growth_chart`) |
+| Tools Exposed to Muse | 0 tools to general users while awaiting publication; 15 tools to isolated provisioned reviewers (all core tools except `render_growth_chart`) |
 | Free-text Notes | Never shared with Meta (Muse), and `list_records` does not search notes |
-| Audience | Parents and caregivers aged 18 or over |
+| Audience | Parents and caregivers aged 18 or over (or the local age of majority, if higher) |
 
 See [`TOOLS.md`](../TOOLS.md) for the complete generated schema reference of every tool.
 
@@ -27,9 +27,9 @@ See [`TOOLS.md`](../TOOLS.md) for the complete generated schema reference of eve
 
 ## Connect Nuzzle in Muse
 
-1. In Muse, open **Connectors**, find Nuzzle (or add the remote MCP URL `https://mcp.nuzzle.mom/mcp`), and start connecting.
+1. Once Nuzzle's Muse listing is published, open **Connectors** in Muse, find Nuzzle, and start connecting.
 2. Sign in with your Nuzzle account.
-3. Pick which Cloud Synced babies to share, choose **Read only** or **Read and change**, choose which of the 8 grouped data switches to enable (Family starts off), and decide whether to enable age-based results (off by default).
+3. Pick which Cloud Synced babies to share, choose **Read only** or **Read and change** (first consent preselects **Read and change** when you can log for a reachable baby, and still requires explicit approval), choose which of the 8 grouped data switches to enable (Family starts off), and decide whether to enable age-based results (off by default).
 
 ## Privacy and Identity Limits
 
@@ -37,7 +37,13 @@ See [`TOOLS.md`](../TOOLS.md) for the complete generated schema reference of eve
 - **No parent email or profile claims:** Muse connections are restricted to `openid offline_access`. Requests for `email`, `profile`, or OIDC UserInfo identity claims are rejected.
 - **No notes:** Unlike assistants that receive routine notes on shared records, Meta (Muse) receives no free-text notes at all, and `list_records` does not search notes for Muse.
 - **Excluded categories:** Temperatures, medicines, allergic reactions, pregnancy records (kicks, contractions, blood sugar), doctor summary PDFs, emergency cards, and photos stay in Nuzzle.
-- **Adults only:** Nuzzle in Muse is for parents and caregivers aged 18 or over. It is not made for children to use.
+- **Adults only:** Nuzzle in Muse is for parents and caregivers aged 18 or over (or the local age of majority, if higher). It is not made for children to use.
+- **Availability and tool scope:** While Nuzzle's Muse listing awaits publication, general Muse users receive zero tools, isolated provisioned reviewers receive the 15 submitted tools, and Muse never receives `render_growth_chart`.
+- **Plan parity for solids:** Solids records are free for families using app v1.1.4 or later; families only on older versions follow their stored plan rule.
+- **Invites, reminders, and safety hints:**
+  - `update_family` invitations cover every shared, readable child in that baby's family (confirm the affected children first; up to 10 new invites per family per hour).
+  - Newly created reminders in `update_reminder` use `audience: "me"` and ring only on the connected caregiver's devices (use `"Remind me..."`).
+  - `delete_record` and `update_family` are Nuzzle's two policy-classified sensitive writes. On the wire, `update_record`, `update_reminder`, `update_units`, `delete_record`, and `update_family` all carry `destructiveHint: true`.
 
 ## Voice Examples
 
@@ -52,15 +58,15 @@ When a choice between babies is unclear, ask the assistant to confirm which anim
 
 Charm uses your existing Muse connection; it does not need a separate listing or tool. Once Nuzzle is connected to Muse, send Muse this prompt to build a small summary card:
 
-> Use Nuzzle to make a small HTML card for my Charm. Read list_babies and today's get_day_summary. Show the animal, the last feed and its time, sleep (asleep since, or awake since) and today's diapers. Leave out anything Nuzzle did not return. At most 225 px tall, large text, your own theme colors, no buttons, and "As of" with the time at the bottom. Put the same facts in fallback_text as one short sentence I can hear. Give no advice about my baby's health.
+> Use Nuzzle to make a small HTML card for my Charm. Read list_babies, today's get_day_summary, and recent list_records for feeds and sleep. Show the animal, the last feed and its time, sleep (asleep since, or awake since) and today's diapers. Leave out anything Nuzzle did not return. At most 225 px tall, large text, your own theme colors, no buttons, and "As of" with the time at the bottom. Put the same facts in fallback_text as one short sentence I can hear. Give no advice about my baby's health.
 
 ## Manage or Revoke Access
 
-You can change permissions or remove the connection anytime in the Nuzzle app under `Settings -> Privacy -> Connected assistants`, or on the web at:
+You can change permissions or remove the connection anytime in the Nuzzle app under `Settings -> ChatGPT and Claude`, or on the web at:
 
 https://mcp.nuzzle.mom/connect/account
 
-Removing the connection in Nuzzle deletes the grant, consent, and sign-in tokens immediately, so any subsequent call from Muse returns `401`. Disconnecting only inside Muse stops calls on Muse's side while the connection stays listed in Nuzzle until you remove it.
+While connected, Muse has ongoing access to the records you allow, including new entries, until you remove it. Removing the connection in Nuzzle deletes the grant, consent, and sign-in tokens immediately, so any subsequent call from Muse returns `401`. A valid OAuth revocation request from Muse also ends the matching grant and clears consent and tokens; disconnecting in Muse's settings may leave the connection listed in Nuzzle if Muse does not send an OAuth revocation request.
 
 ## Policies and Reference
 
